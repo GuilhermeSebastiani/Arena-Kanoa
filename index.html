@@ -89,6 +89,28 @@ section{padding-block:clamp(64px,9vw,110px)}
 .card .txt{position:absolute;left:0;right:0;bottom:0;padding:22px;display:grid;gap:4px}
 .card h3{font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .card p{margin:0;font-size:15px;color:#EFE5D5;max-width:42ch}
+.card[data-gal]{cursor:pointer}
+.card[data-gal]:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.fotos-tag{position:absolute;top:14px;right:14px;background:rgba(20,14,8,.62);color:#fff;font:600 13px var(--body);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:none}
+/* galeria em tela cheia */
+.gal{position:fixed;inset:0;z-index:100;background:#0d0a07;display:flex;flex-direction:column;color:#fff}
+.gal[hidden]{display:none}
+.gal-top{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+.gal-top b{font:800 18px var(--display);text-transform:uppercase;letter-spacing:.02em}
+.gal-top span{color:#cbbfae;font-size:14px}
+.gal-x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.gal-trilho{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.gal-trilho::-webkit-scrollbar{display:none}
+.gal-trilho figure{flex:0 0 100%;margin:0;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;padding:0 8px}
+.gal-trilho img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.gal-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
+.gal-seta.ant{left:14px}.gal-seta.prox{right:14px}
+.gal-seta:disabled{opacity:.2;cursor:default}
+.gal-pontos{display:flex;justify-content:center;gap:7px;padding:14px 0 calc(16px + env(safe-area-inset-bottom))}
+.gal-pontos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.gal-pontos i.on{background:var(--sun)}
+@media (hover:none){.gal-seta{display:none}}
+body.gal-aberta{overflow:hidden}
 @media (max-width:900px){.card,.card.wide{grid-column:span 6}.card.tall{grid-row:auto}}
 @media (max-width:600px){.card,.card.wide{grid-column:1/-1;min-height:260px}}
 
@@ -202,14 +224,14 @@ footer .col{display:grid;gap:6px}
         <p class="lead">Do jogo de fim de tarde ao aniversário da família: a Arena tem estrutura para esporte e para festa, com banheiros completos e estacionamento.</p>
       </div>
       <div class="grid">
-        <article class="card wide reveal"><img src="img/quadras.jpg" alt="Quadra de areia coberta com rede" loading="lazy"><div class="txt"><h3>Quadras de areia</h3><p>2 quadras cobertas para beach tennis, vôlei de praia e futevôlei. Horários avulsos, turmas fixas, aulas e torneios.</p></div></article>
-        <article class="card tall reveal"><img src="img/quiosque.jpg" alt="Quiosque com telhado colonial, mesa e bancos de madeira" loading="lazy"><div class="txt"><h3>Quiosque</h3><p>Churrasqueira, pia e mesa grande de madeira. Perfeito para festas menores.</p></div></article>
-        <article class="card reveal"><img src="img/barracao.jpg" alt="Barracão amplo com piso de concreto" loading="lazy"><div class="txt"><h3>Barracão</h3><p>20×20 m livres, cobertos, com estrutura para 100 pessoas.</p></div></article>
-        <article class="card reveal"><img src="img/cozinha.jpg" alt="Cozinha planejada com bancada de granito" loading="lazy"><div class="txt"><h3>Área gourmet</h3><p>Cozinha completa, fogão industrial, churrasqueira, forno a lenha e fogão caipira.</p></div></article>
-        <article class="card reveal"><img src="img/campo.jpg" alt="Campo de futebol suíço gramado" loading="lazy"><div class="txt"><h3>Campo suíço</h3><p>Gramado para a pelada do fim de semana.</p></div></article>
-        <article class="card reveal"><img src="img/parquinho.jpg" alt="Parquinho colorido de madeira" loading="lazy"><div class="txt"><h3>Parquinho</h3><p>Diversão garantida para as crianças.</p></div></article>
-        <article class="card reveal"><img src="img/banheiro.jpg" alt="Banheiro com porcelanato e cabines" loading="lazy"><div class="txt"><h3>Banheiros</h3><p>Feminino e masculino, com chuveiro e fraldário.</p></div></article>
-        <article class="card wide reveal"><img src="img/entrada.jpg" alt="Entrada com palmeiras e canteiros" loading="lazy"><div class="txt"><h3>Gramado e estacionamento</h3><p>Espaço aberto, palmeiras e lugar para estacionar com tranquilidade.</p></div></article>
+        <article class="card wide reveal" data-gal="quadras" data-n="8" role="button" tabindex="0" aria-label="Ver 8 fotos: Quadras de areia"><span class="fotos-tag">📷 8 fotos</span><img src="img/quadras.jpg" alt="Quadra de areia coberta com rede" loading="lazy"><div class="txt"><h3>Quadras de areia</h3><p>2 quadras cobertas para beach tennis, vôlei de praia e futevôlei. Horários avulsos, turmas fixas, aulas e torneios.</p></div></article>
+        <article class="card tall reveal" data-gal="quiosque" data-n="3" role="button" tabindex="0" aria-label="Ver 3 fotos: Quiosque"><span class="fotos-tag">📷 3 fotos</span><img src="img/quiosque.jpg" alt="Quiosque com telhado colonial, mesa e bancos de madeira" loading="lazy"><div class="txt"><h3>Quiosque</h3><p>Churrasqueira, pia e mesa grande de madeira. Perfeito para festas menores.</p></div></article>
+        <article class="card reveal" data-gal="barracao" data-n="5" role="button" tabindex="0" aria-label="Ver 5 fotos: Barracão"><span class="fotos-tag">📷 5 fotos</span><img src="img/barracao.jpg" alt="Barracão amplo com piso de concreto" loading="lazy"><div class="txt"><h3>Barracão</h3><p>20×20 m livres, cobertos, com estrutura para 100 pessoas.</p></div></article>
+        <article class="card reveal" data-gal="cozinha" data-n="3" role="button" tabindex="0" aria-label="Ver 3 fotos: Área gourmet"><span class="fotos-tag">📷 3 fotos</span><img src="img/cozinha.jpg" alt="Cozinha planejada com bancada de granito" loading="lazy"><div class="txt"><h3>Área gourmet</h3><p>Cozinha completa, fogão industrial, churrasqueira, forno a lenha e fogão caipira.</p></div></article>
+        <article class="card reveal" data-gal="campo" data-n="2" role="button" tabindex="0" aria-label="Ver 2 fotos: Campo suíço"><span class="fotos-tag">📷 2 fotos</span><img src="img/campo.jpg" alt="Campo de futebol suíço gramado" loading="lazy"><div class="txt"><h3>Campo suíço</h3><p>Gramado para a pelada do fim de semana.</p></div></article>
+        <article class="card reveal" data-gal="parquinho" data-n="1" role="button" tabindex="0" aria-label="Ver 1 foto: Parquinho"><span class="fotos-tag">📷 1 foto</span><img src="img/parquinho.jpg" alt="Parquinho colorido de madeira" loading="lazy"><div class="txt"><h3>Parquinho</h3><p>Diversão garantida para as crianças.</p></div></article>
+        <article class="card reveal" data-gal="banheiros" data-n="2" role="button" tabindex="0" aria-label="Ver 2 fotos: Banheiros"><span class="fotos-tag">📷 2 fotos</span><img src="img/banheiro.jpg" alt="Banheiro com porcelanato e cabines" loading="lazy"><div class="txt"><h3>Banheiros</h3><p>Feminino e masculino, com chuveiro e fraldário.</p></div></article>
+        <article class="card wide reveal" data-gal="gramado" data-n="7" role="button" tabindex="0" aria-label="Ver 7 fotos: Gramado e estacionamento"><span class="fotos-tag">📷 7 fotos</span><img src="img/entrada.jpg" alt="Entrada com palmeiras e canteiros" loading="lazy"><div class="txt"><h3>Gramado e estacionamento</h3><p>Espaço aberto, palmeiras e lugar para estacionar com tranquilidade.</p></div></article>
       </div>
     </div>
   </section>
@@ -264,7 +286,7 @@ footer .col{display:grid;gap:6px}
     <div class="wrap">
       <div>
         <span class="kicker">Como chegar</span>
-        <h2 style="margin-top:12px">A só 1,47 km da cidade</h2>
+        <h2 style="margin-top:12px">A só 1,5 km da cidade</h2>
         <p class="lead">Pegue a saída para o Parque das Roseiras e siga pela Av. Iporã. A Arena fica na Rua Jasmim, no Parque das Roseiras.</p>
         <div class="addr"><b>Arena Kanoa</b><span>Rua Jasmim, s/n · Parque das Roseiras · Sete Quedas-MS · 79935-000</span></div>
         <div class="ctas">
@@ -290,6 +312,13 @@ footer .col{display:grid;gap:6px}
   </div>
 </footer>
 
+<div class="gal" id="gal" hidden role="dialog" aria-modal="true" aria-labelledby="gal-nome">
+  <div class="gal-top"><div><b id="gal-nome"></b><br><span id="gal-cont"></span></div><button class="gal-x" id="gal-x" aria-label="Fechar">×</button></div>
+  <div class="gal-trilho" id="gal-trilho"></div>
+  <button class="gal-seta ant" id="gal-ant" aria-label="Foto anterior">‹</button>
+  <button class="gal-seta prox" id="gal-prox" aria-label="Próxima foto">›</button>
+  <div class="gal-pontos" id="gal-pontos"></div>
+</div>
 <script>
 document.documentElement.classList.add('js');
 // revela as seções ao rolar (o conteúdo já nasce visível sem JS)
@@ -303,6 +332,35 @@ document.documentElement.classList.add('js');
 (function(){
   var v=document.querySelector('.chegar video');if(!v||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4}).observe(v);
+})();
+// galeria de fotos de cada espaço (toque no cartão)
+(function(){
+  var gal=document.getElementById('gal'),tr=document.getElementById('gal-trilho'),pts=document.getElementById('gal-pontos'),
+      cont=document.getElementById('gal-cont'),ant=document.getElementById('gal-ant'),prox=document.getElementById('gal-prox'),n=0,origem=null;
+  function atual(){return Math.round(tr.scrollLeft/tr.clientWidth)}
+  function marca(){var i=atual();cont.textContent=(i+1)+' de '+n;[].forEach.call(pts.children,function(p,k){p.className=k===i?'on':''});ant.disabled=i<=0;prox.disabled=i>=n-1}
+  function ir(i){tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})}
+  function abrir(card){
+    var g=card.dataset.gal,nome=card.querySelector('h3').textContent,h='',p='';n=+card.dataset.n;origem=card;
+    for(var i=1;i<=n;i++){var f=(i<10?'0':'')+i;h+='<figure><img src="img/galeria/'+g+'/'+f+'.jpg" alt="'+nome+', foto '+i+'" '+(i>2?'loading="lazy"':'')+'></figure>';p+='<i></i>'}
+    tr.innerHTML=h;pts.innerHTML=n>1?p:'';ant.hidden=prox.hidden=n<2;
+    document.getElementById('gal-nome').textContent=nome;
+    gal.hidden=false;document.body.classList.add('gal-aberta');tr.scrollLeft=0;marca();
+    document.getElementById('gal-x').focus();
+    if(history.pushState)history.pushState({gal:1},'');
+  }
+  function fechar(deHistorico){if(gal.hidden)return;gal.hidden=true;document.body.classList.remove('gal-aberta');tr.innerHTML='';if(origem)origem.focus({preventScroll:true});if(!deHistorico&&history.state&&history.state.gal)history.back()}
+  [].forEach.call(document.querySelectorAll('.card[data-gal]'),function(c){
+    c.addEventListener('click',function(){abrir(c)});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir(c)}});
+  });
+  tr.addEventListener('scroll',function(){clearTimeout(tr._t);tr._t=setTimeout(marca,60)});
+  ant.onclick=function(){ir(atual()-1)};prox.onclick=function(){ir(atual()+1)};
+  document.getElementById('gal-x').onclick=function(){fechar(false)};
+  // botão "voltar" do celular fecha a galeria em vez de sair do site
+  window.addEventListener('popstate',function(){fechar(true)});
+  document.addEventListener('keydown',function(e){if(gal.hidden)return;if(e.key==='Escape')fechar(false);if(e.key==='ArrowRight')ir(atual()+1);if(e.key==='ArrowLeft')ir(atual()-1)});
+  window.addEventListener('resize',function(){if(!gal.hidden)tr.scrollLeft=atual()*tr.clientWidth});
 })();
 // agenda: mês atual e próximo, a partir de agenda.json (atualizado toda semana)
 (function(){
