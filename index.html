@@ -327,6 +327,18 @@ footer a{color:#FFB17D}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+@media(max-width:640px){
+ .hero{min-height:calc(100svh - 66px);align-items:stretch}
+ .hero .wrap{padding-block:26px 34px;grid-template-rows:auto auto auto 1fr auto;align-content:stretch}
+ .hero .wrap>p:not(.slogan){align-self:end}
+}
+@media(max-width:640px) and (max-height:720px){
+ .hero .wrap>p:not(.slogan){display:none}
+ .hero .wrap{grid-template-rows:auto auto auto 1fr}
+ .hero .ctas{align-self:end}
+ .hero img.bg{object-position:center 42%}
+ .hero::after{background:linear-gradient(180deg,rgba(17,13,9,.66) 0%,rgba(17,13,9,.30) 28%,rgba(17,13,9,.04) 42%,rgba(17,13,9,.10) 55%,rgba(17,13,9,.80) 78%,rgba(17,13,9,.90) 100%)}
+}
 </style>
 </head>
 <body>
@@ -345,7 +357,7 @@ footer a{color:#FFB17D}
 
 <main id="inicio">
   <section class="hero" style="padding:0">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero_m.jpg?v=5"><img class="bg" src="img/hero.jpg?v=5" alt="Vista aérea da Arena Kanoa com os barracões, o quiosque e o gramado" fetchpriority="high"></picture>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero_m.jpg?v=6"><img class="bg" src="img/hero.jpg?v=6" alt="Vista aérea da Arena Kanoa com os barracões, o quiosque e o gramado" fetchpriority="high"></picture>
     <div class="wrap">
       <span class="kicker">Parque das Roseiras · Sete Quedas-MS</span>
       <h1>Arena Kanoa</h1>
