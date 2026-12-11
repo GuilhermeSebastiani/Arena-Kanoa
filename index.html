@@ -355,13 +355,17 @@ footer a{color:#FFB17D}
 .app-bar .x{background:none;border:0;color:#6E5E4C;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer;flex:none}
 .app-sheet{position:fixed;inset:0;z-index:70;background:rgba(20,14,8,.55);display:none;align-items:flex-end;justify-content:center}
 .app-sheet.on{display:flex}
-.app-sheet .box{background:#FBF6EC;color:#2B2116;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));font-family:inherit}
+.app-sheet .box{max-height:92vh;overflow:auto;background:#FBF6EC;color:#2B2116;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));font-family:inherit}
 .app-sheet h3{margin:0 0 4px;font-size:20px}.app-sheet p{margin:0 0 16px;color:#6E5E4C}
 .app-sheet ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:p}
 .app-sheet li{counter-increment:p;display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #E2D2B4;font-size:16px}
 .app-sheet li::before{content:counter(p);width:28px;height:28px;border-radius:50%;background:#F46A18;color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
 .app-sheet li svg{width:22px;height:22px;vertical-align:-5px;color:#1E5BB8}
 .app-sheet .ok{width:100%;background:#2B2116;color:#fff;border:0;border-radius:99px;padding:14px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.app-vid-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;background:#fff;color:#2B2116;border:2px solid #F46A18;border-radius:99px;padding:12px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.app-vid-btn[hidden]{display:none}
+.app-vid{display:none;margin:0 auto 14px;width:100%;max-width:260px;border-radius:18px;border:1px solid #E2D2B4;background:#000}
+.app-vid.on{display:block}
 .app-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
 </style>
 </head>
@@ -614,6 +618,8 @@ document.documentElement.classList.add('js');
   <div class="box">
     <h3 id="app-sh-t">Instale o app</h3>
     <p id="app-sh-p">É rapidinho, são 3 toques:</p>
+    <button type="button" class="app-vid-btn" id="app-vb" hidden>▶ Ver vídeo de 10 segundos</button>
+    <video class="app-vid" id="app-vid" muted loop playsinline preload="none" poster="/media/instalar-iphone.jpg"><source src="/media/instalar-iphone.mp4" type="video/mp4"></video>
     <ol id="app-sh-l"></ol>
     <button type="button" class="ok" id="app-ok">Entendi</button>
   </div>
@@ -623,27 +629,45 @@ document.documentElement.classList.add('js');
   var SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
   var ua=navigator.userAgent||'', ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  var inApp=/Instagram|FBAN|FBAV|FB_IAB|WhatsApp/i.test(ua);
+  var inApp=/Instagram|FBAN|FBAV|FB_IAB|WhatsApp/i.test(ua), gApp=/GSA\/|CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   var bar=document.getElementById('app-bar'), sheet=document.getElementById('app-sheet'), pedido=null;
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
   if(standalone){var r=document.querySelector('.so-app-off');if(r)r.style.display='none';return}
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function passos(t,p,l){document.getElementById('app-sh-t').textContent=t;document.getElementById('app-sh-p').textContent=p;document.getElementById('app-sh-l').innerHTML=l.map(function(x){return '<li><span>'+x+'</span></li>'}).join('');sheet.classList.add('on')}
+  var vb=document.getElementById('app-vb'), vid=document.getElementById('app-vid');
+  vb.onclick=function(){vid.classList.add('on');vb.hidden=true;try{vid.play()}catch(e){}};
+  function passos(t,p,l,video){vb.hidden=!video;vid.classList.remove('on');try{vid.pause()}catch(e){}document.getElementById('app-sh-t').textContent=t;document.getElementById('app-sh-p').textContent=p;document.getElementById('app-sh-l').innerHTML=l.map(function(x){return '<li><span>'+x+'</span></li>'}).join('');sheet.classList.add('on')}
+  function abrirFora(){
+    var dest=location.host+location.pathname+'?instalar=1';
+    var url=ios?'x-safari-https://'+dest:'intent://'+dest+'#Intent;scheme=https;package=com.android.chrome;end';
+    var t0=Date.now(); try{location.href=url}catch(e){}
+    setTimeout(function(){if(!document.hidden&&Date.now()-t0<4000)manual()},1500);
+  }
   function instalar(){
+    if(!pedido&&(inApp||(ios&&gApp))){abrirFora();return}
+    manual();
+  }
+  function manual(){
     if(pedido){pedido.prompt();pedido.userChoice.then(function(c){if(c.outcome==='accepted')bar.classList.remove('on');pedido=null});return}
-    if(inApp){passos('Abra no navegador','Dentro do Instagram não dá pra instalar. Faça assim:',['Toque nos <b>⋯</b> no canto de cima','Escolha <b>Abrir no navegador</b> ('+(ios?'Safari':'Chrome')+')','Toque em <b>Instalar</b> de novo']);return}
-    if(ios){passos('Instale no iPhone','É rapidinho, são 3 toques:',['Toque em '+SHARE+' <b>Compartilhar</b>, na barra do Safari','Role e toque em '+PLUS+' <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b>. Pronto, o app fica na sua tela!']);return}
+    if(gApp&&ios){passos('Abra pelo Safari','No iPhone o app só instala pelo Safari (pelo Google ou pelo Chrome não dá). Faça assim:',['Toque em '+SHARE+' <b>Compartilhar</b>, ao lado do endereço','Na fileira de apps, toque em <b>Safari</b> (se não aparecer, toque em <b>Copiar link</b> e cole no Safari)','No Safari, toque em <b>Instalar</b> de novo e siga os passos'],false);return}
+    if(inApp){passos('Abra no navegador','Dentro do Instagram não dá pra instalar. Faça assim:',['Toque nos <b>⋯</b> no canto de cima',(ios?'Escolha <b>Abrir no Safari</b> (ou Abrir no navegador)':'Escolha <b>Abrir no Chrome</b> (ou Abrir no navegador)'),'Toque em <b>Instalar</b> de novo']);return}
+    if(ios){
+      var v=(ua.match(/Version\/(\d+)/)||[])[1], novo=!v||+v>=26;
+      
+      if(novo){passos('Instale pelo Safari','É rapidinho, veja o vídeo ou siga os passos no Safari:',['Toque nas <b>3 linhas</b> ao lado do endereço, lá embaixo','Toque em '+SHARE+' <b>Compartilhar</b>','Toque em <b>Ver Mais</b> (a setinha ⌄)','Toque em '+PLUS+' <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b>. Pronto, o app fica na sua tela!'],true);return}
+      passos('Instale pelo Safari','É rapidinho, são 3 toques no Safari:',['Toque em '+SHARE+' <b>Compartilhar</b>, na barra do Safari','Role e toque em '+PLUS+' <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b>. Pronto, o app fica na sua tela!'],false);return}
     passos('Instale no celular','É rapidinho:',['Toque nos <b>⋮</b> do Chrome, no canto de cima','Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>','Confirme. Pronto, o app fica na sua tela!']);
   }
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e});
   window.addEventListener('appinstalled',function(){bar.classList.remove('on');set('ak_app','instalado')});
   document.getElementById('app-inst').onclick=instalar;
   document.getElementById('app-rodape').onclick=instalar;
-  document.getElementById('app-ok').onclick=function(){sheet.classList.remove('on')};
+  document.getElementById('app-ok').onclick=function(){sheet.classList.remove('on');try{vid.pause()}catch(e){}};
   sheet.onclick=function(e){if(e.target===sheet)sheet.classList.remove('on')};
   document.getElementById('app-x').onclick=function(){bar.classList.remove('on');set('ak_app_fechou',Date.now())};
+  if(/[?&]instalar=1/.test(location.search)){setTimeout(function(){bar.classList.add('on');if(!pedido)manual()},1200)}
   var fechou=+get('ak_app_fechou')||0, mobile=matchMedia('(max-width: 820px)').matches||/android|iphone|ipad/i.test(ua);
   if(mobile&&get('ak_app')!=='instalado'&&Date.now()-fechou>3*864e5){setTimeout(function(){bar.classList.add('on')},2500)}
 })();
