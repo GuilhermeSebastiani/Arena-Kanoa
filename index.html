@@ -339,6 +339,14 @@ footer a{color:#FFB17D}
  .hero img.bg{object-position:center 42%}
  .hero::after{background:linear-gradient(180deg,rgba(17,13,9,.66) 0%,rgba(17,13,9,.30) 28%,rgba(17,13,9,.04) 42%,rgba(17,13,9,.10) 55%,rgba(17,13,9,.80) 78%,rgba(17,13,9,.90) 100%)}
 }
+
+.agenda .cg .d.promo{border:2px solid #F46A18;background:#FFF1E4;color:#2B2116;position:relative}
+.agenda .cg .d.promo i.pr{display:block;font-style:normal;font-weight:900;font-size:8px;line-height:1.2;background:#F46A18;color:#fff;border-radius:5px;padding:1px 3px;margin-top:2px;letter-spacing:.3px}
+.promos{display:grid;gap:12px;margin:0 0 18px}
+.promo-card{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#FFF1E4,#FFE1C7);border:1px solid #F7B989;border-radius:18px;padding:14px 16px;color:#2B2116}
+.promo-card b.t{display:block;font-weight:900;text-transform:uppercase;color:#C2410C;letter-spacing:.5px;font-size:13px}
+.promo-card .v{font-weight:900;font-size:22px}.promo-card .v s{font-size:14px;color:#8A7B66;font-weight:600;margin-right:6px}
+.promo-card a{background:#F46A18;color:#fff;border-radius:99px;padding:11px 18px;font-weight:800;text-decoration:none;white-space:nowrap}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
@@ -474,8 +482,9 @@ footer a{color:#FFB17D}
         <h2>Garanta sua data</h2>
         <p class="lead">Os dias em azul já estão reservados. Toque num dia livre para reservar o seu evento.</p>
       </div>
+      <div class="promos" id="promos"></div>
       <div class="cals" id="cals" aria-live="polite"></div>
-      <div class="legend"><span><i></i>Reservado</span><span><i class="l"></i>Disponível</span><span id="atualizado"></span></div>
+      <div class="legend"><span><i></i>Reservado</span><span><i class="l"></i>Disponível</span><span><i style="background:#FFF1E4;border:2px solid #F46A18"></i>Promoção</span><span id="atualizado"></span></div>
     </div>
   </section>
 
@@ -588,7 +597,8 @@ document.documentElement.classList.add('js');
   var RES='https://reservas.arenakanoa.com.br';
   function pad(n){return String(n).padStart(2,'0')}
   function hojeISO(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-  function render(res,upd){
+  function brl(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+  function render(res,upd,promos){promos=(promos||[]).filter(function(p){return p.livre});var pd={};promos.forEach(function(p){p.datas.forEach(function(d){pd[d]=p})});
     var hoje=hojeISO(),y=+hoje.slice(0,4),m=+hoje.slice(5,7),meses=[[y,m],m===12?[y+1,1]:[y,m+1]],h='';
     meses.forEach(function(ym){
       var Y=ym[0],Mo=ym[1],f=new Date(Y,Mo-1,1).getDay(),n=new Date(Y,Mo,0).getDate(),g='';
@@ -596,16 +606,18 @@ document.documentElement.classList.add('js');
       for(var i=0;i<f;i++)g+='<div></div>';
       for(var d=1;d<=n;d++){var k=Y+'-'+pad(Mo)+'-'+pad(d),r=res.indexOf(k)>=0,p=k<hoje;
         var cls='d'+(r&&!p?' res':'')+(p?' past':'')+(k===hoje?' hoje':'');
-        g+=(!r&&!p)?'<a class="'+cls+' livre" href="'+RES+'/?tipo=evento&data='+k+'" aria-label="Reservar o dia '+d+'">'+d+'</a>':'<div class="'+cls+'">'+d+(r&&!p?'<i>RESERVADO</i>':'')+'</div>'}
+        var pr=(!r&&!p)?pd[k]:null;
+        g+=(!r&&!p)?'<a class="'+cls+' livre'+(pr?' promo':'')+'" href="'+RES+'/?tipo=evento&data='+k+(pr?'&espaco='+pr.espaco:'')+'" aria-label="Reservar o dia '+d+(pr?', '+pr.titulo:'')+'">'+d+(pr?'<i class="pr">PROMO</i>':'')+'</a>':'<div class="'+cls+'">'+d+(r&&!p?'<i>RESERVADO</i>':'')+'</div>'}
       h+='<div class="cal"><h3>'+M[Mo-1]+'<small>'+Y+'</small></h3><div class="cg">'+g+'</div></div>';
     });
     document.getElementById('cals').innerHTML=h;
+    document.getElementById('promos').innerHTML=promos.map(function(p){var ds=p.datas.map(function(x){return x.slice(8)+'/'+x.slice(5,7)}).join(' e ');return '<div class="promo-card"><div><b class="t">🎉 '+p.titulo+' · '+ds+'</b>'+(p.descricao||'')+'<div class="v">'+(p.valorDe?'<s>'+brl(p.valorDe)+'</s>':'')+brl(p.valor)+'</div></div><a href="'+RES+'/?tipo=evento&data='+p.datas[0]+'&espaco='+p.espaco+'">Reservar a promoção</a></div>'}).join('');
     if(upd){var u=upd.split('-');document.getElementById('atualizado').textContent='Atualizado em '+u[2]+'/'+u[1]+'/'+u[0]}
   }
   render([],null);
   // agenda ao vivo do sistema de reservas; se não responder, usa a cópia do site
   function local(){fetch('agenda.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){render(j.reservados||[],j.atualizado)}).catch(function(){})}
-  fetch(RES+'/api/agenda',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){render(j.reservados||[],j.atualizado)}).catch(local);
+  fetch(RES+'/api/agenda',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){render(j.reservados||[],j.atualizado,j.promocoes)}).catch(local);
 })();
 </script>
 <div class="app-bar" id="app-bar" role="dialog" aria-label="Instalar o app">
