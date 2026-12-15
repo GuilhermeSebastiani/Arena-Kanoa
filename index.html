@@ -340,8 +340,14 @@ footer a{color:#FFB17D}
  .hero::after{background:linear-gradient(180deg,rgba(17,13,9,.66) 0%,rgba(17,13,9,.30) 28%,rgba(17,13,9,.04) 42%,rgba(17,13,9,.10) 55%,rgba(17,13,9,.80) 78%,rgba(17,13,9,.90) 100%)}
 }
 
-.agenda .cg .d.promo{border:2px solid #F46A18;background:#FFF1E4;color:#2B2116;position:relative}
-.agenda .cg .d.promo i.pr{display:block;font-style:normal;font-weight:900;font-size:8px;line-height:1.2;background:#F46A18;color:#fff;border-radius:5px;padding:1px 3px;margin-top:2px;letter-spacing:.3px}
+.agenda .cg .d.promo{border:2px solid #F46A18;background:linear-gradient(160deg,#FFF6EC,#FFD9B8);color:#2B2116;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:3px 5px;line-height:1;font-size:13px;animation:promoBrilho 2.4s ease-in-out infinite;z-index:1}
+.agenda .cg .d.promo::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:promoReflexo 3s ease-in-out infinite;pointer-events:none;z-index:3}
+.agenda .cg .d.promo i.pr{position:absolute;left:2px;right:2px;bottom:2px;display:block;text-align:center;font-style:normal;font-weight:900;font-size:7.5px;line-height:1.5;background:#F46A18;color:#fff;border-radius:4px;padding:0;letter-spacing:0;white-space:nowrap;overflow:hidden;z-index:2;box-shadow:0 1px 3px rgba(194,65,12,.35)}
+.agenda .cg .d.promo .oc{z-index:1}
+@keyframes promoBrilho{0%,100%{box-shadow:0 0 0 0 rgba(244,106,24,.0)}50%{box-shadow:0 0 0 3px rgba(244,106,24,.28),0 0 14px rgba(244,106,24,.45)}}
+@keyframes promoReflexo{0%{left:-60%}55%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.agenda .cg .d.promo,.agenda .cg .d.promo::before{animation:none}}
 .promos{display:grid;gap:12px;margin:0 0 18px}
 .promo-card{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#FFF1E4,#FFE1C7);border:1px solid #F7B989;border-radius:18px;padding:14px 16px;color:#2B2116}
 .promo-card b.t{display:block;font-weight:900;text-transform:uppercase;color:#C2410C;letter-spacing:.5px;font-size:13px}
