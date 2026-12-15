@@ -614,7 +614,7 @@ document.documentElement.classList.add('js');
       h+='<div class="cal"><h3>'+M[Mo-1]+'<small>'+Y+'</small></h3><div class="cg">'+g+'</div></div>';
     });
     document.getElementById('cals').innerHTML=h;
-    document.getElementById('promos').innerHTML=promos.map(function(p){var ds=p.datas.map(function(x){return x.slice(8)+'/'+x.slice(5,7)}).join(' e ');return '<div class="promo-card"><div><b class="t">🎉 '+p.titulo+' · '+ds+'</b>'+(p.descricao||'')+'<div class="v">'+(p.valorDe?'<s>'+brl(p.valorDe)+'</s>':'')+brl(p.valor)+'</div></div><a href="'+RES+'/?tipo=evento&data='+p.datas[0]+'&espaco='+p.espaco+'">Reservar a promoção</a></div>'}).join('');
+    document.getElementById('promos').innerHTML=promos.map(function(p){var ds=p.datas.map(function(x){return x.slice(8)+'/'+x.slice(5,7)}).join(' e ');var eh=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};return '<div class="promo-card"><div><b class="t">🎉 '+eh(p.titulo)+' · '+ds+'</b>'+eh(p.descricao)+'<div class="v">'+(p.valorDe?'<s>'+brl(p.valorDe)+'</s>':'')+brl(p.valor)+'</div></div><a href="'+RES+'/?tipo=evento&data='+encodeURIComponent(p.datas[0])+'&espaco='+encodeURIComponent(p.espaco)+'">Reservar a promoção</a></div>'}).join('');
     if(upd){var u=upd.split('-');document.getElementById('atualizado').textContent='Atualizado em '+u[2]+'/'+u[1]+'/'+u[0]}
   }
   render([],null);
