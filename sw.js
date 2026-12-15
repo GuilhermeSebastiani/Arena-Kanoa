@@ -1,4 +1,4 @@
-const V='ak-v3';
+const V='ak-v4';
 const BASE=['/','/index.html','/offline.html','/img/logo.png','/img/hero_m.jpg?v=6','/img/app/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
